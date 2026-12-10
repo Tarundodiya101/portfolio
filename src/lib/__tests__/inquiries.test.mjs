@@ -2,10 +2,12 @@ import { describe, expect, test } from 'bun:test';
 import { canAccessInbox, inquirySchema } from '../inquiries.ts';
 describe('Private contact inbox', () => {
   test('only administrators can access contact inquiries', () => {
-    expect(canAccessInbox(['admin'])).toBe(true);
-    expect(canAccessInbox(['user'])).toBe(false);
-    expect(canAccessInbox(['owner', 'admin'])).toBe(true);
-    expect(canAccessInbox([])).toBe(false);
+    expect(canAccessInbox(['admin'], 'tarundodiya101@gmail.com')).toBe(true);
+    expect(canAccessInbox(['user'], 'tarundodiya101@gmail.com')).toBe(false);
+    expect(canAccessInbox(['admin'], 'other@example.com')).toBe(false);
+    expect(canAccessInbox(['admin'], 'TARUNDODIYA101@GMAIL.COM')).toBe(true);
+    expect(canAccessInbox(['admin'], undefined)).toBe(false);
+    expect(canAccessInbox([], 'tarundodiya101@gmail.com')).toBe(false);
   });
   test('accepts valid sender information', () => {
     const request = {
