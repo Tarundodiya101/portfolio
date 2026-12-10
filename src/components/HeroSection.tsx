@@ -1,7 +1,7 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
-import profilePhoto from '@/assets/tarun-portrait.jpg.asset.json';
+import profilePhoto from '@/assets/portfolio-images/profile-tarun-dodiya.jpg';
 
 const stats = [
   { value: '6+', label: 'Years of experience' },
@@ -105,7 +105,7 @@ const HeroSection = () => {
                 <div className="dev-profile__body">
                   <div className="dev-profile__gutter" aria-hidden="true">{['01', '02', '03', '04', '05', '06'].map(line => <span key={line}>{line}</span>)}</div>
                   <img
-                    src={profilePhoto.url}
+                    src={profilePhoto}
                     alt="Tarun Dodiya in a black suit"
                     className="dev-profile__image"
                     width={770}

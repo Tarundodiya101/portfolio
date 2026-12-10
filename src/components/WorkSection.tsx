@@ -6,36 +6,37 @@ import {
 } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { Button } from '@/components/ui/button';
-import hotfixErpThumb from '@/assets/work-ai/hotfix-erp.webp.asset.json';
-import vastuWoodsThumb from '@/assets/work-ai/vastu-woods.webp.asset.json';
-import fleetTrackerThumb from '@/assets/work-ai/fleet-tracker.webp.asset.json';
-import sourceSeasThumb from '@/assets/work-ai/sourceseas.webp.asset.json';
-import sourceSeasAdminThumb from '@/assets/work-ai/sourceseas-admin.webp.asset.json';
-import transactionThumb from '@/assets/work-ai/transaction-management.webp.asset.json';
-import globalCafeThumb from '@/assets/work-ai/global-cafe.webp.asset.json';
-import funkyzThumb from '@/assets/work-ai/funkyz-timekeepers.webp.asset.json';
-import sparkleThumb from '@/assets/work-ai/sparkle-delivery.webp.asset.json';
-import loomaWearThumb from '@/assets/work-ai/looma-wear.webp.asset.json';
-import inspiredWallsThumb from '@/assets/work-ai/inspired-walls.webp.asset.json';
-import evebombayThumb from '@/assets/work-ai/evebombay-web-feast.webp.asset.json';
-import keyaFashionThumb from '@/assets/work-ai/keya-fashion-spot.webp.asset.json';
-import creativeTeeThumb from '@/assets/work-ai/creative-tee-shop.webp.asset.json';
+import hotfixErpThumb from '@/assets/portfolio-images/project-01-hotfix-erp.webp';
+import fleetTrackerThumb from '@/assets/portfolio-images/project-02-fleet-tracker.webp';
+import vastuWoodsThumb from '@/assets/portfolio-images/project-03-vastu-woods.webp';
+import sourceSeasThumb from '@/assets/portfolio-images/project-04-sourceseas.webp';
+import sourceSeasAdminThumb from '@/assets/portfolio-images/project-05-sourceseas-admin.webp';
+import transactionThumb from '@/assets/portfolio-images/project-06-transaction-management.webp';
+import globalCafeThumb from '@/assets/portfolio-images/project-07-global-cafe.webp';
+import funkyzThumb from '@/assets/portfolio-images/project-08-funkyz-timekeepers.webp';
+import sparkleThumb from '@/assets/portfolio-images/project-09-sparkle-delivery.webp';
+import loomaWearThumb from '@/assets/portfolio-images/project-10-looma-wear.webp';
+import inspiredWallsThumb from '@/assets/portfolio-images/project-11-inspired-walls.webp';
+import evebombayThumb from '@/assets/portfolio-images/project-12-evebombay-web-feast.webp';
+import keyaFashionThumb from '@/assets/portfolio-images/project-13-keya-fashion-spot.webp';
+import creativeTeeThumb from '@/assets/portfolio-images/project-14-creative-tee-shop.webp';
+import portfolioFallback from '@/assets/portfolio-images/project-01-hotfix-erp.webp';
 
 const thumbnails: Record<string, string> = {
-  '01': hotfixErpThumb.url,
-  '02': fleetTrackerThumb.url,
-  '03': vastuWoodsThumb.url,
-  '04': sourceSeasThumb.url,
-  '05': sourceSeasAdminThumb.url,
-  '06': transactionThumb.url,
-  '07': globalCafeThumb.url,
-  '08': funkyzThumb.url,
-  '09': sparkleThumb.url,
-  '10': loomaWearThumb.url,
-  '11': inspiredWallsThumb.url,
-  '12': evebombayThumb.url,
-  '13': keyaFashionThumb.url,
-  '14': creativeTeeThumb.url,
+  '01': hotfixErpThumb,
+  '02': fleetTrackerThumb,
+  '03': vastuWoodsThumb,
+  '04': sourceSeasThumb,
+  '05': sourceSeasAdminThumb,
+  '06': transactionThumb,
+  '07': globalCafeThumb,
+  '08': funkyzThumb,
+  '09': sparkleThumb,
+  '10': loomaWearThumb,
+  '11': inspiredWallsThumb,
+  '12': evebombayThumb,
+  '13': keyaFashionThumb,
+  '14': creativeTeeThumb,
 };
 
 type Work = {
@@ -162,7 +163,18 @@ const WorkCard = ({ work, index }: { work: Work; index: number }) => {
         <div className={`project-poster project-poster--${Number(work.no) % 3} interactive-surface`} data-reveal={index % 2 ? 'right' : 'left'}>
           <div className="project-poster__top"><span>{work.no} / CASE STUDY</span><span>{work.status === 'Live' ? 'PRODUCTION' : 'CONFIDENTIAL'}</span></div>
           <div className="project-poster__visual">
-            <img src={thumbnails[work.no]} alt={`${work.title} — ${work.category} project illustration`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" width={1200} height={750} />
+            <img
+              src={thumbnails[work.no]}
+              alt={`${work.title} — ${work.category} project illustration`}
+              loading={index < 2 ? 'eager' : 'lazy'}
+              decoding="async"
+              width={1200}
+              height={750}
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = portfolioFallback;
+              }}
+            />
             <span className="project-poster__icon"><Icon className="h-6 w-6" /></span>
           </div>
           <div className="project-poster__body">
