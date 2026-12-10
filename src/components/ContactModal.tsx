@@ -31,7 +31,7 @@ const ContactModal = ({ children }: ContactModalProps) => {
     }
     setIsOpen(false);
     setFormData({ name: '', email: '', subject: '', message: '' });
-    window.location.assign(createWhatsAppInquiryUrl(parsed.data));
+    window.open(createWhatsAppInquiryUrl(parsed.data), '_blank', 'noopener,noreferrer');
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
