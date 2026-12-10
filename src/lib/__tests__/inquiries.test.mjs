@@ -1,14 +1,23 @@
 import { describe, expect, test } from 'bun:test';
-import { canAccessInbox, inquirySchema } from '../inquiries.ts';
-describe('Private contact inbox', () => {
-  test('only administrators can access contact inquiries', () => {
-    expect(canAccessInbox(['admin'], 'tarundodiya101@gmail.com')).toBe(true);
-    expect(canAccessInbox(['user'], 'tarundodiya101@gmail.com')).toBe(false);
-    expect(canAccessInbox(['admin'], 'other@example.com')).toBe(false);
-    expect(canAccessInbox(['admin'], 'TARUNDODIYA101@GMAIL.COM')).toBe(true);
-    expect(canAccessInbox(['admin'], undefined)).toBe(false);
-    expect(canAccessInbox([], 'tarundodiya101@gmail.com')).toBe(false);
+import { createWhatsAppInquiryUrl, inquirySchema } from '../inquiries.ts';
+
+describe('WhatsApp inquiries', () => {
+  test('creates a WhatsApp link with the validated inquiry details', () => {
+    const request = {
+      name: 'Alex',
+      email: 'alex@example.com',
+      subject: 'Website quote',
+      message: 'I need a business website.',
+    };
+    const parsed = inquirySchema.parse(request);
+    const url = new URL(createWhatsAppInquiryUrl(parsed));
+
+    expect(`${url.origin}${url.pathname}`).toBe('https://wa.me/918469431768');
+    expect(url.searchParams.get('text')).toBe(
+      'Name: Alex\nEmail: alex@example.com\nSubject: Website quote\nMessage: I need a business website.',
+    );
   });
+
   test('accepts valid sender information', () => {
     const request = {
       name: 'Alex',

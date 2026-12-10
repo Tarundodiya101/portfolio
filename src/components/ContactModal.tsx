@@ -4,11 +4,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Mail } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import emailjs from '@emailjs/browser';
-import { supabase } from '@/integrations/supabase/client';
-import { inquirySchema } from '@/lib/inquiries';
+import { createWhatsAppInquiryUrl, inquirySchema } from '@/lib/inquiries';
 
 interface ContactModalProps {
   children: React.ReactNode;
@@ -22,50 +20,18 @@ const ContactModal = ({ children }: ContactModalProps) => {
     message: ''
   });
   const [isOpen, setIsOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = inquirySchema.safeParse(formData);
     if (!parsed.success) {
       toast({ title: 'Check your message', description: parsed.error.issues[0]?.message, variant: 'destructive' });
       return;
     }
-    setIsLoading(true);
-    
-    try {
-      const { data, error: saveError } = await supabase.functions.invoke('submit-inquiry', { body: parsed.data });
-      if (saveError || !data?.id) throw new Error('Could not save inquiry');
-      let emailDelivered = true;
-      try { await emailjs.send(
-        'service_jjro1vk',
-        'template_2niq1i9',
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-        },
-        'wCvLIswCE47SMIT1-'
-      ); } catch { emailDelivered = false; }
-      
-      toast({
-        title: "Message sent successfully!",
-        description: emailDelivered ? "Your inquiry has been received. Thank you!" : "Your inquiry is saved. Email delivery is delayed, but Tarun can read it in his inbox.",
-      });
-      
-      setIsOpen(false);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (error) {
-      toast({
-        title: "Failed to send message",
-        description: "Please try again or contact me directly.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-    }
+    setIsOpen(false);
+    setFormData({ name: '', email: '', subject: '', message: '' });
+    window.location.assign(createWhatsAppInquiryUrl(parsed.data));
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -83,8 +49,8 @@ const ContactModal = ({ children }: ContactModalProps) => {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Mail className="h-5 w-5" />
-            Contact Me
+            <MessageCircle className="h-5 w-5" />
+            Message me on WhatsApp
           </DialogTitle>
         </DialogHeader>
         
@@ -142,12 +108,17 @@ const ContactModal = ({ children }: ContactModalProps) => {
               required
             />
           </div>
+
+          <p className="text-xs text-muted-foreground">
+            WhatsApp will open with your message ready. Tap Send there to complete it.
+          </p>
           
           <div className="flex gap-3 pt-4">
-            <Button type="submit" className="flex-1" disabled={isLoading}>
-              {isLoading ? "Sending..." : "Send Message"}
+            <Button type="submit" className="flex-1">
+              <MessageCircle className="mr-2 h-4 w-4" />
+              Continue to WhatsApp
             </Button>
-            <Button type="button" variant="outline" onClick={() => setIsOpen(false)} disabled={isLoading}>
+            <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>
               Cancel
             </Button>
           </div>

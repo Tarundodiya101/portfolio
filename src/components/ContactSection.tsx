@@ -1,6 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Github, Linkedin, Mail, ArrowUpRight, Globe, Phone, ShieldCheck } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, Globe, Phone } from 'lucide-react';
 import ContactModal from './ContactModal';
 import SectionHeading from './SectionHeading';
 
@@ -136,7 +136,6 @@ const ContactSection = () => {
 
         <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-8">
           <p className="text-sm text-muted-foreground">2026 Tarun Dodiya. Built with Angular.</p>
-          <Button asChild variant="ghost" size="icon"><a href="/admin" aria-label="Admin panel" title="Admin panel"><ShieldCheck /></a></Button>
         </footer>
       </div>
     </section>
