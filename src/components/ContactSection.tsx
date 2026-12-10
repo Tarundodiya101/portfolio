@@ -1,10 +1,11 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Github, Linkedin, Mail, ArrowUpRight, Globe } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, Globe, Phone, ShieldCheck } from 'lucide-react';
 import ContactModal from './ContactModal';
 import SectionHeading from './SectionHeading';
 
 const contactInfo = [
+  { icon: <Phone className="h-5 w-5" />, label: 'Phone', value: '+91 8469431768', href: 'tel:+918469431768' },
   {
     icon: <Mail className="h-5 w-5" />,
     label: 'Email',
@@ -26,8 +27,8 @@ const contactInfo = [
   {
     icon: <Globe className="h-5 w-5" />,
     label: 'Live Site',
-    value: 'tarundodiyawork.lovable.app',
-    href: 'https://tarundodiyawork.lovable.app',
+    value: 'tarundodiya-dev.vercel.app',
+    href: 'https://tarundodiya-dev.vercel.app/',
   },
 ];
 
@@ -48,14 +49,14 @@ const ContactSection = () => {
 
       <div className="container relative z-10 mx-auto px-6">
         <SectionHeading
-          label="05 — Contact"
+          label="06 — Contact"
           title="Let's build something"
           highlight="together."
           description="Available for freelance projects and full-time opportunities. Tell me what you have in mind."
         />
 
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <Card className="glass-card glow-hover">
+          <Card data-reveal="left" className="glass-card glow-hover">
             <CardContent className="p-8 lg:p-10">
               <p className="text-[17px] leading-relaxed text-muted-foreground">
                 I'm always interested in new opportunities, challenging projects and
@@ -75,9 +76,9 @@ const ContactSection = () => {
                     <span className="rounded-lg border border-hairline bg-secondary/50 p-2.5 text-primary transition-smooth group-hover:border-primary/40">
                       {contact.icon}
                     </span>
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <div className="eyebrow">{contact.label}</div>
-                      <div className="mt-1 text-sm text-foreground transition-smooth group-hover:text-primary">
+                      <div className="mt-1 break-all text-sm text-foreground transition-smooth group-hover:text-primary">
                         {contact.value}
                       </div>
                     </div>
@@ -88,12 +89,12 @@ const ContactSection = () => {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <ContactModal>
-                  <Button size="lg" className="flex-1">
+                  <Button size="lg" className="min-w-0 flex-1">
                     <Mail className="mr-2 h-4 w-4" />
                     Contact me
                   </Button>
                 </ContactModal>
-                <Button asChild variant="outline" size="lg" className="flex-1">
+                <Button asChild variant="outline" size="lg" className="min-w-0 flex-1">
                   <a
                     href="https://linkedin.com/in/dodiya-tarun-738462274"
                     target="_blank"
@@ -117,7 +118,7 @@ const ContactSection = () => {
               ))}
             </div>
 
-            <Card className="glass-card">
+            <Card data-reveal="right" className="glass-card">
               <CardContent className="p-8">
                 <div className="flex items-center gap-2.5">
                   <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
@@ -133,32 +134,9 @@ const ContactSection = () => {
           </div>
         </div>
 
-        <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-hairline pt-8 sm:flex-row">
-          <p className="text-sm text-muted-foreground">
-            © 2026 Tarun Dodiya. Built with Angular, TypeScript, RxJS, and CSS.{' '}
-            <a
-              href="https://tarundodiyawork.lovable.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary transition-smooth hover:underline"
-            >
-              tarundodiyawork.lovable.app
-            </a>
-          </p>
-          <div className="flex gap-2">
-            {contactInfo.map((contact) => (
-              <a
-                key={contact.label}
-                href={contact.href}
-                target={contact.href.startsWith('http') ? '_blank' : undefined}
-                rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                aria-label={contact.label}
-                className="rounded-lg border border-hairline bg-card/60 p-2.5 text-muted-foreground transition-smooth hover:border-primary/40 hover:text-primary"
-              >
-                {contact.icon}
-              </a>
-            ))}
-          </div>
+        <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-8">
+          <p className="text-sm text-muted-foreground">2026 Tarun Dodiya. Built with Angular.</p>
+          <Button asChild variant="ghost" size="icon"><a href="/admin" aria-label="Admin panel" title="Admin panel"><ShieldCheck /></a></Button>
         </footer>
       </div>
     </section>

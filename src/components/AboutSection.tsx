@@ -1,8 +1,7 @@
-import { Card, CardContent } from '@/components/ui/card';
 import SectionHeading from './SectionHeading';
 
 const skills = [
-  'Angular', 'React.js', 'Node.js', 'TypeScript', 'JavaScript (ES6+)',
+  'Angular', 'React.js', 'Node.js', 'NestJS', 'Express.js', 'AI Integration', 'TypeScript', 'JavaScript (ES6+)',
   'RxJS', 'NgRx', 'Laravel/PHP', 'Firebase', 'MongoDB',
   'RESTful APIs', 'WebSockets', 'Flutter', 'WordPress', 'OpenAI / Claude API',
 ];
@@ -38,8 +37,8 @@ const AboutSection = () => {
         />
 
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <Card className="glass-card glow-hover">
-            <CardContent className="p-8 lg:p-10">
+          <div className="border-t border-hairline" data-reveal="left">
+            <div className="py-8 lg:pr-10">
               <span className="eyebrow">My journey</span>
               <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-muted-foreground">
                 <p>
@@ -72,10 +71,10 @@ const AboutSection = () => {
                   ))}
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-1">
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-1" data-reveal="right">
             {capabilities.map((item, i) => (
               <div key={item.title} className="group bg-card/70 p-7 transition-smooth hover:bg-surface-raised">
                 <span className="font-mono text-xs text-primary/70">

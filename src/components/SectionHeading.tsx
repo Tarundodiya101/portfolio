@@ -6,7 +6,7 @@ interface SectionHeadingProps {
 }
 
 const SectionHeading = ({ label, title, highlight, description }: SectionHeadingProps) => (
-  <div className="mb-14 max-w-2xl">
+  <div className="mb-14 max-w-2xl" data-reveal="up">
     <div className="mb-5 flex items-center gap-4">
       <span className="eyebrow whitespace-nowrap">{label}</span>
       <span className="section-rule w-full" />

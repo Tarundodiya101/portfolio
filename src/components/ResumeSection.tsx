@@ -21,7 +21,7 @@ const education = [
 
 const experience = [
   {
-    role: 'Senior Angular Developer & Web Tester',
+    role: 'Full Stack Engineer',
     company: 'OM Creation, Surat',
     period: 'Feb 2022 — Jun 2026',
     badge: '4+ years',
@@ -31,7 +31,7 @@ const experience = [
       'Implemented real-time sync with RxJS and WebSockets — 95% data accuracy across concurrent users',
       'Shipped 50+ reusable Angular Material and Ant Design components, accelerating development by 35%',
     ],
-    tech: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'WebSockets', 'Jest'],
+    tech: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'WebSockets', 'React.js', 'NestJS', 'Express.js', 'AI Integration', 'Jest'],
   },
   {
     role: 'Freelance Developer',
@@ -39,10 +39,10 @@ const experience = [
     period: 'Ongoing',
     badge: 'Global',
     points: [
-      'Delivered full-stack web, mobile and automation projects for clients across India, the US and the UK — e-commerce, CRM, AI/automation, Shopify and GoHighLevel builds',
+      'Delivered full-stack web, mobile and automation projects for clients across India, the US and the UK — e-commerce, CRM, AI/automation and GoHighLevel builds',
       'Built and shipped independent products including Wear Your Story, StockMaster Pro and AetherFlow AI',
     ],
-    tech: ['Shopify', 'GHL', 'Automation', 'Full Stack'],
+    tech: ['GHL', 'Automation', 'Full Stack'],
   },
 ];
 
@@ -51,7 +51,7 @@ const ResumeSection = () => {
     <section id="resume" className="py-24 lg:py-32">
       <div className="container mx-auto px-6">
         <SectionHeading
-          label="02 — Resume"
+          label="03 — Resume"
           title="Education and"
           highlight="experience."
           description="A track record of formal study alongside continuous hands-on delivery."
@@ -71,7 +71,7 @@ const ResumeSection = () => {
               {education.map((item) => (
                 <div key={item.degree} className="relative">
                   <span className="absolute -left-[33px] top-7 h-2 w-2 rounded-full bg-primary ring-4 ring-background" />
-                  <Card className="glass-card glow-hover">
+                  <Card data-reveal="up" className="glass-card glow-hover">
                     <CardContent className="p-7">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-xs text-muted-foreground">{item.period}</span>
@@ -102,7 +102,7 @@ const ResumeSection = () => {
               {experience.map((job) => (
                 <div key={job.role} className="relative">
                   <span className="absolute -left-[33px] top-7 h-2 w-2 rounded-full bg-accent ring-4 ring-background" />
-                  <Card className="glass-card glow-hover">
+                  <Card data-reveal="up" className="glass-card glow-hover">
                     <CardContent className="p-7">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-xs text-muted-foreground">{job.period}</span>

@@ -40,7 +40,7 @@ const ProjectsSection = () => {
     <section id="projects" className="relative border-t border-hairline py-24 lg:py-32">
       <div className="container mx-auto px-6">
         <SectionHeading
-          label="03 — Flagship work"
+          label="04 — Flagship work"
           title="Enterprise systems built at"
           highlight="Om Creation."
           description="Two large-scale Angular applications running day-to-day operations for manufacturing and inventory teams."
@@ -48,7 +48,7 @@ const ProjectsSection = () => {
 
         <div className="grid gap-6 lg:grid-cols-2">
           {projects.map((project) => (
-            <Card key={project.title} className="glass-card glow-hover group">
+            <Card key={project.title} data-reveal="pop" className="glass-card glow-hover group">
               <CardContent className="p-8 lg:p-10">
                 <div className="flex items-start gap-4">
                   <span className="rounded-xl border border-hairline bg-secondary/50 p-3 text-primary transition-smooth group-hover:border-primary/40">

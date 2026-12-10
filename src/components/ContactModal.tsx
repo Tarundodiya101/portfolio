@@ -7,6 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Mail } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import emailjs from '@emailjs/browser';
+import { supabase } from '@/integrations/supabase/client';
+import { inquirySchema } from '@/lib/inquiries';
 
 interface ContactModalProps {
   children: React.ReactNode;
@@ -25,10 +27,18 @@ const ContactModal = ({ children }: ContactModalProps) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const parsed = inquirySchema.safeParse(formData);
+    if (!parsed.success) {
+      toast({ title: 'Check your message', description: parsed.error.issues[0]?.message, variant: 'destructive' });
+      return;
+    }
     setIsLoading(true);
     
     try {
-      await emailjs.send(
+      const { data, error: saveError } = await supabase.functions.invoke('submit-inquiry', { body: parsed.data });
+      if (saveError || !data?.id) throw new Error('Could not save inquiry');
+      let emailDelivered = true;
+      try { await emailjs.send(
         'service_jjro1vk',
         'template_2niq1i9',
         {
@@ -38,11 +48,11 @@ const ContactModal = ({ children }: ContactModalProps) => {
           message: formData.message,
         },
         'wCvLIswCE47SMIT1-'
-      );
+      ); } catch { emailDelivered = false; }
       
       toast({
         title: "Message sent successfully!",
-        description: "Thank you for your message. I'll get back to you soon.",
+        description: emailDelivered ? "Your inquiry has been received. Thank you!" : "Your inquiry is saved. Email delivery is delayed, but Tarun can read it in his inbox.",
       });
       
       setIsOpen(false);
@@ -88,6 +98,7 @@ const ContactModal = ({ children }: ContactModalProps) => {
               onChange={handleInputChange}
               placeholder="Your name"
               required
+              maxLength={100}
             />
           </div>
           
@@ -96,6 +107,7 @@ const ContactModal = ({ children }: ContactModalProps) => {
             <Input
               id="email"
               name="email"
+              maxLength={255}
               type="email"
               value={formData.email}
               onChange={handleInputChange}
@@ -111,6 +123,7 @@ const ContactModal = ({ children }: ContactModalProps) => {
               name="subject"
               value={formData.subject}
               onChange={handleInputChange}
+              maxLength={200}
               placeholder="Project inquiry"
               required
             />
@@ -124,6 +137,7 @@ const ContactModal = ({ children }: ContactModalProps) => {
               value={formData.message}
               onChange={handleInputChange}
               placeholder="Tell me about your project..."
+              maxLength={5000}
               rows={4}
               required
             />

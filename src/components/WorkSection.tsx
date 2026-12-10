@@ -1,19 +1,42 @@
-import { ArrowUpRight, Lock } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ArrowUpRight, Lock, Check, Armchair, MapPinned, Globe2, LayoutDashboard,
+  WalletCards, Coffee, Watch, Gem, Shirt, Paintbrush, UtensilsCrossed,
+  ShoppingBag, Store, Factory, type LucideIcon,
+} from 'lucide-react';
 import SectionHeading from './SectionHeading';
+import { Button } from '@/components/ui/button';
+import hotfixErpThumb from '@/assets/work-ai/hotfix-erp.webp.asset.json';
+import vastuWoodsThumb from '@/assets/work-ai/vastu-woods.webp.asset.json';
+import fleetTrackerThumb from '@/assets/work-ai/fleet-tracker.webp.asset.json';
+import sourceSeasThumb from '@/assets/work-ai/sourceseas.webp.asset.json';
+import sourceSeasAdminThumb from '@/assets/work-ai/sourceseas-admin.webp.asset.json';
+import transactionThumb from '@/assets/work-ai/transaction-management.webp.asset.json';
+import globalCafeThumb from '@/assets/work-ai/global-cafe.webp.asset.json';
+import funkyzThumb from '@/assets/work-ai/funkyz-timekeepers.webp.asset.json';
+import sparkleThumb from '@/assets/work-ai/sparkle-delivery.webp.asset.json';
+import loomaWearThumb from '@/assets/work-ai/looma-wear.webp.asset.json';
+import inspiredWallsThumb from '@/assets/work-ai/inspired-walls.webp.asset.json';
+import evebombayThumb from '@/assets/work-ai/evebombay-web-feast.webp.asset.json';
+import keyaFashionThumb from '@/assets/work-ai/keya-fashion-spot.webp.asset.json';
+import creativeTeeThumb from '@/assets/work-ai/creative-tee-shop.webp.asset.json';
 
-import vastuWoods from '@/assets/work/vastu-woods.jpg';
-import fleetTracker from '@/assets/work/fleet-tracker.jpg';
-import sourceseas from '@/assets/work/sourceseas.jpg';
-import sourceseasAdmin from '@/assets/work/sourceseas-admin.jpg';
-import transactionManagement from '@/assets/work/transaction-management.jpg';
-import globalCafe from '@/assets/work/global-cafe.jpg';
-import funkyzTimekeepers from '@/assets/work/funkyz-timekeepers.jpg';
-import sparkleDelivery from '@/assets/work/sparkle-delivery.jpg';
-import loomaWear from '@/assets/work/looma-wear.jpg';
-import inspiredWalls from '@/assets/work/inspired-walls.jpg';
-import evebombayWebFeast from '@/assets/work/evebombay-web-feast.jpg';
-import keyaFashionSpot from '@/assets/work/keya-fashion-spot.jpg';
-import creativeTeeShop from '@/assets/work/creative-tee-shop.jpg';
+const thumbnails: Record<string, string> = {
+  '01': hotfixErpThumb.url,
+  '02': fleetTrackerThumb.url,
+  '03': vastuWoodsThumb.url,
+  '04': sourceSeasThumb.url,
+  '05': sourceSeasAdminThumb.url,
+  '06': transactionThumb.url,
+  '07': globalCafeThumb.url,
+  '08': funkyzThumb.url,
+  '09': sparkleThumb.url,
+  '10': loomaWearThumb.url,
+  '11': inspiredWallsThumb.url,
+  '12': evebombayThumb.url,
+  '13': keyaFashionThumb.url,
+  '14': creativeTeeThumb.url,
+};
 
 type Work = {
   no: string;
@@ -21,332 +44,158 @@ type Work = {
   category: string;
   type: string;
   status: 'Live' | 'Private';
-  image: string;
+  icon: LucideIcon;
   description: string;
+  highlights: string[];
+  stack: string;
   features?: string[];
   href?: string;
   access?: string;
-  featured?: boolean;
 };
 
 const works: Work[] = [
   {
-    no: '01',
-    title: 'Vastu Woods',
-    category: 'Furniture E-Commerce',
-    type: 'Business Website / E-Commerce',
-    status: 'Live',
-    image: vastuWoods,
-    description:
-      'A premium furniture website designed to showcase collections, products and modern interior solutions with a clean, elegant user experience.',
-    features: [
-      'Furniture product collections',
-      'Category-based browsing',
-      'Modern premium UI',
-      'Fully responsive experience',
-    ],
-    href: 'https://vastu.trucoretechnology.com',
-    featured: true,
+    no: '01', title: 'Hotfix ERP', category: 'ERP & Workforce Management', type: 'Web Application / ERP & Web Development', status: 'Live', icon: Factory,
+    description: 'Hotfix ERP is a full-stack business management system built to streamline employee management, biometric attendance, inventory, production, and daily operations. It includes role-based access, employee tracking, biometric machine integration through e-TimeOffice Cloud API, stock management, job work, challan tracking, vendor management, and business reporting. I contributed to developing the responsive React.js frontend and NestJS backend, focusing on scalable architecture, REST APIs, database management, and AI integration for intelligent business workflows.',
+    highlights: ['Biometric attendance', 'Inventory & production', 'AI business workflows'], stack: 'REACT · NESTJS · AI BOT · WEB DESIGN',
+    features: ['Role-based access & employee tracking', 'e-TimeOffice biometric integration', 'Stock, job work & challan tracking', 'Vendor management & business reporting'],
+    href: 'https://hotfix.trucoretechnology.com/',
   },
   {
-    no: '02',
-    title: 'Fleet Tracker',
-    category: 'GPS Fleet Management',
-    type: 'Web Application / Dashboard',
-    status: 'Live',
-    image: fleetTracker,
-    description:
-      'A real-time GPS fleet management platform for monitoring vehicles, drivers, locations, alerts, maintenance and travel history.',
-    features: [
-      'Live GPS vehicle tracking',
-      'Vehicle, driver & device management',
-      'Geofence areas, alerts & alarms',
-      'Maintenance reminders and reports',
-    ],
+    no: '02', title: 'Fleet Tracker GPS Command Center', category: 'GPS Fleet Management', type: 'Web Application / Dashboard', status: 'Live', icon: MapPinned,
+    description: 'Fleet Tracker GPS Command Center is an advanced fleet management solution designed to monitor vehicles in real-time and keep business operations moving efficiently. The platform includes comprehensive live map tracking, allowing managers to see active and inactive vehicles. Features include detailed route history playback, geofencing for automated alerts, driver performance management, and instant notifications for speed or unauthorized stops. With robust reporting and analytics, this system empowers logistics companies to make data-driven decisions.',
+    highlights: ['Live map tracking', 'Route history & geofencing', 'Driver performance & alerts'], stack: 'REACT · NODE.JS · API · WEB DESIGN',
+    features: ['Active and inactive vehicle tracking', 'Route playback & geofence alerts', 'Speed and unauthorized-stop notifications', 'Reporting and logistics analytics'],
     href: 'https://gps.trucoretechnology.com',
-    featured: true,
   },
   {
-    no: '03',
-    title: 'SourceSeas',
-    category: 'Global Trade Platform',
-    type: 'Business / Trade Platform',
-    status: 'Live',
-    image: sourceseas,
-    description:
-      'A global trade platform connecting businesses, suppliers, partners and trade opportunities across multiple industries.',
-    features: [
-      'Global trade ecosystem & offers',
-      'Partner and industry categories',
-      'News, events and ESG initiatives',
-      'Platform registration flow',
-    ],
+    no: '03', title: 'Vastu Woods', category: 'Furniture E-Commerce', type: 'Business Website / E-Commerce', status: 'Live', icon: Armchair,
+    description: 'A premium furniture website designed to showcase collections, products and modern interior solutions with a clean, elegant user experience.',
+    highlights: ['Product collections', 'Category browsing', 'Premium responsive UI'], stack: 'ANGULAR · E-COMMERCE · UI',
+    features: ['Furniture product collections', 'Category-based browsing', 'Modern premium UI', 'Fully responsive experience'],
+    href: 'https://vastu.trucoretechnology.com',
+  },
+  {
+    no: '04', title: 'SourceSeas', category: 'Global Trade Platform', type: 'Business / Trade Platform', status: 'Live', icon: Globe2,
+    description: 'A global trade platform connecting businesses, suppliers, partners and trade opportunities across multiple industries.',
+    highlights: ['Trade offers', 'Partner directory', 'News & ESG'], stack: 'GLOBAL TRADE · CMS · PLATFORM',
+    features: ['Global trade ecosystem & offers', 'Partner and industry categories', 'News, events and ESG initiatives', 'Platform registration flow'],
     href: 'https://sourceseas.com',
-    featured: true,
   },
   {
-    no: '04',
-    title: 'SourceSeas Admin',
-    category: 'Administration System',
-    type: 'Admin Dashboard',
-    status: 'Live',
-    image: sourceseasAdmin,
-    description:
-      'A centralised administration dashboard for managing the SourceSeas platform, content, users, trade activities and operational data.',
-    features: [
-      'Platform and content management',
-      'User and data management',
-      'Trade activity management',
-      'Operational controls',
-    ],
+    no: '05', title: 'SourceSeas Admin', category: 'Administration System', type: 'Admin Dashboard', status: 'Live', icon: LayoutDashboard,
+    description: 'A centralised administration dashboard for managing the SourceSeas platform, content, users, trade activities and operational data.',
+    highlights: ['User & content management', 'Trade operations', 'Operational controls'], stack: 'ADMIN · CRUD · WORKFLOWS',
+    features: ['Platform and content management', 'User and data management', 'Trade activity management', 'Operational controls'],
     href: 'https://admin.sourceseas.com',
-    featured: true,
   },
   {
-    no: '05',
-    title: 'Transaction Management System',
-    category: 'FinTech / Business Management',
-    type: 'Web Application',
-    status: 'Private',
-    image: transactionManagement,
-    description:
-      'A transaction management interface that organises, monitors and manages financial and business transactions through a structured dashboard.',
-    access: 'Preview on request',
+    no: '06', title: 'Transaction Management System', category: 'FinTech / Business Management', type: 'Web Application', status: 'Private', icon: WalletCards,
+    description: 'A transaction management interface that organises, monitors and manages financial and business transactions through a structured dashboard.',
+    highlights: ['Transaction tracking', 'Financial dashboards', 'Structured records'], stack: 'FINTECH · CRUD · REPORTS', access: 'Preview on request',
   },
   {
-    no: '06',
-    title: 'Global Cafe Experience',
-    category: 'Food & Hospitality',
-    type: 'Website / Experience Platform',
-    status: 'Live',
-    image: globalCafe,
-    description:
-      'A visually engaging café experience platform focused on presenting food, beverages, atmosphere and customer experience.',
+    no: '07', title: 'Global Cafe Experience', category: 'Food & Hospitality', type: 'Website / Experience Platform', status: 'Live', icon: Coffee,
+    description: 'A visually engaging café experience platform focused on presenting food, beverages, atmosphere and customer experience.',
+    highlights: ['Menu presentation', 'Immersive content', 'Responsive experience'], stack: 'HOSPITALITY · UI · CONTENT',
     href: 'https://global-cafe-experience.lovable.app',
   },
   {
-    no: '07',
-    title: 'Funkyz Timekeepers',
-    category: 'E-Commerce / Fashion',
-    type: 'Product Website',
-    status: 'Live',
-    image: funkyzTimekeepers,
-    description:
-      'A modern watch and accessories showcase designed around product presentation, collections and a premium shopping experience.',
+    no: '08', title: 'Funkyz Timekeepers', category: 'E-Commerce / Fashion', type: 'Product Website', status: 'Live', icon: Watch,
+    description: 'A modern watch and accessories showcase designed around product presentation, collections and a premium shopping experience.',
+    highlights: ['Watch collections', 'Product presentation', 'Premium storefront'], stack: 'E-COMMERCE · PRODUCTS · UI',
     href: 'https://funkyz-timekeepers-collection.lovable.app',
   },
   {
-    no: '08',
-    title: 'Sparkle Delivery Dreams',
-    category: 'Delivery & Logistics',
-    type: 'Web Application / Business Website',
-    status: 'Live',
-    image: sparkleDelivery,
-    description:
-      'A modern delivery-focused platform presenting logistics services with a simple, engaging customer experience.',
+    no: '09', title: 'Sparkle Delivery Dreams', category: 'Jewellery & Watches', type: 'Business Website', status: 'Live', icon: Gem,
+    description: 'A jewellery and watches storefront for Royal Novelty, presenting curated collections and direct customer inquiries.',
+    highlights: ['Curated jewellery', 'Direct inquiries', 'Collection browsing'], stack: 'JEWELLERY · CATALOG · LEADS',
     href: 'https://sparkle-delivery-dreams.lovable.app',
   },
   {
-    no: '09',
-    title: 'Looma Wear',
-    category: 'Fashion / E-Commerce',
-    type: 'E-Commerce Website',
-    status: 'Live',
-    image: loomaWear,
-    description:
-      'A contemporary fashion website showcasing clothing collections through a clean, visually focused shopping experience.',
+    no: '10', title: 'Looma Wear', category: 'Fashion / E-Commerce', type: 'E-Commerce Website', status: 'Live', icon: Shirt,
+    description: 'A contemporary fashion website showcasing clothing collections through a clean, visually focused shopping experience.',
+    highlights: ['Fashion collections', 'Product discovery', 'Mobile shopping'], stack: 'FASHION · CATALOG · MOBILE',
     href: 'https://loomawear.lovable.app',
   },
   {
-    no: '10',
-    title: 'Inspired Walls',
-    category: 'Interior Design / Home Decor',
-    type: 'Business Website',
-    status: 'Live',
-    image: inspiredWalls,
-    description:
-      'A creative interior and wall-design website showcasing decorative concepts, visual inspiration and modern wall solutions.',
+    no: '11', title: 'Inspired Walls', category: 'Interior Design / Home Decor', type: 'Business Website', status: 'Live', icon: Paintbrush,
+    description: 'A creative interior and wall-design website showcasing decorative concepts, visual inspiration and modern wall solutions.',
+    highlights: ['Wall design concepts', 'Visual inspiration', 'Service presentation'], stack: 'INTERIORS · GALLERY · SEO',
     href: 'https://inspired-walls-web.lovable.app',
   },
   {
-    no: '11',
-    title: 'Evebombay Web Feast',
-    category: 'Events / Food Festival',
-    type: 'Website / Experience Platform',
-    status: 'Live',
-    image: evebombayWebFeast,
-    description:
-      'A vibrant event and food festival website built to showcase vendors, schedules, experiences and ticket information with bold visual energy.',
-    features: [
-      'Event schedule & vendor highlights',
-      'Festival atmosphere & ticketing info',
-      'Bold visual storytelling',
-      'Mobile-first responsive layout',
-    ],
+    no: '12', title: 'Evebombay Web Feast', category: 'Cafe & Bar', type: 'Website / Experience Platform', status: 'Live', icon: UtensilsCrossed,
+    description: 'A cafe and bar website for Eve Bombay, showcasing its locations, menus, photography and table reservations.',
+    highlights: ['Menus & locations', 'Table reservations', 'Visual storytelling'], stack: 'HOSPITALITY · BOOKING · CMS',
+    features: ['Cafe locations & menu highlights', 'Photography & table reservations', 'Bold visual storytelling', 'Mobile-first responsive layout'],
     href: 'https://evebombay-web-feast.lovable.app',
   },
   {
-    no: '12',
-    title: 'Keya Fashion Spot',
-    category: 'Fashion / E-Commerce',
-    type: 'E-Commerce Website',
-    status: 'Live',
-    image: keyaFashionSpot,
-    description:
-      'A fashion-forward e-commerce storefront for browsing collections, product details and style inspiration with a modern boutique feel.',
-    features: [
-      'Product collections & lookbooks',
-      'Clean boutique-style UI',
-      'Category browsing',
-      'Responsive shopping experience',
-    ],
+    no: '13', title: 'Keya Fashion Spot', category: 'Fashion / E-Commerce', type: 'E-Commerce Website', status: 'Live', icon: ShoppingBag,
+    description: 'A fashion-forward e-commerce storefront for browsing collections, product details and style inspiration with a modern boutique feel.',
+    highlights: ['Lookbooks', 'Product details', 'Category browsing'], stack: 'BOUTIQUE · PRODUCTS · UI',
+    features: ['Product collections & lookbooks', 'Clean boutique-style UI', 'Category browsing', 'Responsive shopping experience'],
     href: 'https://keya-fashion-spot.lovable.app',
   },
   {
-    no: '13',
-    title: 'Creative Tee Shop',
-    category: 'Fashion / Print-on-Demand',
-    type: 'E-Commerce Website',
-    status: 'Live',
-    image: creativeTeeShop,
-    description:
-      'A playful t-shirt and merchandise shop showcasing creative graphics, product categories and an easy browsing-to-checkout journey.',
-    features: [
-      'T-shirt & merchandise catalog',
-      'Creative product showcases',
-      'Category filters',
-      'Streamlined store experience',
-    ],
+    no: '14', title: 'Creative Tee Shop', category: 'Fashion / Print-on-Demand', type: 'E-Commerce Website', status: 'Live', icon: Store,
+    description: 'A playful t-shirt and merchandise shop showcasing creative graphics, product categories and an easy browsing-to-checkout journey.',
+    highlights: ['Merchandise catalog', 'Creative collections', 'Checkout journey'], stack: 'PRINT-ON-DEMAND · SHOP · UI',
+    features: ['T-shirt & merchandise catalog', 'Creative product showcases', 'Category filters', 'Streamlined store experience'],
     href: 'https://creative-tee-shop.lovable.app',
   },
 ];
 
 const StatusTag = ({ work }: { work: Work }) => (
-  <span
-    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest ${
-      work.status === 'Live'
-        ? 'border-accent/30 bg-accent/10 text-accent'
-        : 'border-hairline bg-secondary/60 text-muted-foreground'
-    }`}
-  >
-    {work.status === 'Live' ? (
-      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-    ) : (
-      <Lock className="h-2.5 w-2.5" />
-    )}
+  <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest ${work.status === 'Live' ? 'border-accent/30 bg-accent/10 text-accent' : 'border-hairline bg-secondary/60 text-muted-foreground'}`}>
+    {work.status === 'Live' ? <span className="h-1.5 w-1.5 rounded-full bg-accent" /> : <Lock className="h-2.5 w-2.5" />}
     {work.status}
   </span>
 );
 
-const WorkCard = ({ work, featured }: { work: Work; featured?: boolean }) => {
-  const Wrapper = work.href ? 'a' : 'div';
-
+const WorkCard = ({ work, index }: { work: Work; index: number }) => {
+  const Icon = work.icon;
   return (
-    <Wrapper
-      {...(work.href
-        ? { href: work.href, target: '_blank', rel: 'noopener noreferrer' }
-        : {})}
-      className="glass-card group flex flex-col overflow-hidden rounded-2xl transition-smooth hover:-translate-y-1 hover:border-primary/40"
-    >
-      <div className="relative overflow-hidden border-b border-hairline">
-        <img
-          src={work.image}
-          alt={`${work.title} — ${work.category}`}
-          loading="lazy"
-          width={1280}
-          height={800}
-          className={`w-full object-cover transition-[transform,filter] duration-700 group-hover:scale-[1.04] ${
-            featured ? 'aspect-[16/10]' : 'aspect-[16/11]'
-          }`}
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
-          <div>
-            <span className="font-mono text-xs text-primary">{work.no}</span>
-            <h3
-              className={`mt-1 font-semibold leading-tight ${
-                featured ? 'text-2xl' : 'text-lg'
-              }`}
-            >
-              {work.title}
-            </h3>
+    <article className="group grid items-center gap-8 border-t border-hairline py-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+      <div className={`min-w-0 ${index % 2 ? 'lg:order-2' : ''}`}>
+        <div className={`project-poster project-poster--${Number(work.no) % 3} interactive-surface`} data-reveal={index % 2 ? 'right' : 'left'}>
+          <div className="project-poster__top"><span>{work.no} / CASE STUDY</span><span>{work.status === 'Live' ? 'PRODUCTION' : 'CONFIDENTIAL'}</span></div>
+          <div className="project-poster__visual">
+            <img src={thumbnails[work.no]} alt={`${work.title} — ${work.category} project illustration`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" width={1200} height={750} />
+            <span className="project-poster__icon"><Icon className="h-6 w-6" /></span>
           </div>
-          <StatusTag work={work} />
+          <div className="project-poster__body">
+            <span className="project-poster__category">{work.category}</span>
+            <span className="project-poster__title">{work.title}</span>
+            <ul>{work.highlights.map(item => <li key={item}><Check className="h-3.5 w-3.5" />{item}</li>)}</ul>
+          </div>
+          <div className="project-poster__footer"><span>{work.stack}</span><ArrowUpRight className="h-4 w-4" /></div>
         </div>
       </div>
-
-      <div className="flex flex-1 flex-col p-6">
-        <div className="eyebrow">{work.category}</div>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          {work.description}
-        </p>
-
-        {work.features && (
-          <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-            {work.features.map((feature) => (
-              <li
-                key={feature}
-                className="flex gap-2 text-xs leading-relaxed text-muted-foreground"
-              >
-                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" />
-                {feature}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="mt-6 flex items-center justify-between gap-3 border-t border-hairline pt-5">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-            {work.type}
-          </span>
-          {work.href ? (
-            <span className="inline-flex items-center gap-1.5 text-sm text-primary transition-smooth group-hover:gap-2.5">
-              Visit site
-              <ArrowUpRight className="h-4 w-4" />
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Lock className="h-3 w-3" />
-              {work.access}
-            </span>
-          )}
-        </div>
+      <div className="min-w-0" data-reveal={index % 2 ? 'left' : 'right'} data-reveal-delay="90">
+        <div className="flex items-center justify-between gap-4"><span className="eyebrow">{work.no} / {work.category}</span><StatusTag work={work} /></div>
+        <h3 className="mt-5 text-2xl font-semibold sm:text-3xl">{work.title}</h3>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{work.description}</p>
+        {work.features && <ul className="mt-5 space-y-2">{work.features.slice(0, 3).map(feature => <li key={feature} className="flex gap-3 text-sm text-muted-foreground"><span className="text-accent">↗</span>{feature}</li>)}</ul>}
+        <div className="mt-6"><span className="eyebrow">{work.type}</span></div>
+        {work.href ? <Button asChild variant="outline" className="mt-5"><a href={work.href} target="_blank" rel="noopener noreferrer">Visit site <ArrowUpRight /></a></Button> : <p className="mt-5 text-sm text-muted-foreground">{work.access}</p>}
       </div>
-    </Wrapper>
+    </article>
   );
 };
 
 const WorkSection = () => {
-  const featured = works.filter((w) => w.featured);
-  const rest = works.filter((w) => !w.featured);
-
-  return (
-    <section
-      id="work"
-      className="relative overflow-hidden border-t border-hairline bg-section-bg py-24 lg:py-32"
-    >
-      <div className="container mx-auto px-6">
-        <SectionHeading
-          label="04 — Portfolio"
-          title="Every project I've"
-          highlight="shipped."
-          description="Thirteen products across e-commerce, logistics, trade, hospitality, fintech, events and fashion — from marketing sites to full operational dashboards — every one linked for you to explore."
-        />
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          {featured.map((work) => (
-            <WorkCard key={work.no} work={work} featured />
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {rest.map((work) => (
-            <WorkCard key={work.no} work={work} />
-          ))}
-        </div>
+  const [filter, setFilter] = useState('All');
+  const visible = works.filter(work => filter === 'All' || (filter === 'Applications' ? /Application|Dashboard|Platform/.test(work.type) : !/Application|Dashboard/.test(work.type)));
+  return <section id="work" className="relative border-t border-hairline bg-section-bg/90 py-20 lg:py-24">
+    <div className="container mx-auto px-6">
+      <SectionHeading label="05 — Portfolio" title="Selected work." highlight="Real-world impact." description="Websites and applications across commerce, interiors, hospitality and enterprise operations—summarised by the problems they solve and the features they deliver." />
+      <div className="mb-5 flex flex-wrap gap-2" aria-label="Portfolio categories">
+        {['All', 'Websites', 'Applications'].map(category => <Button key={category} variant={filter === category ? 'default' : 'outline'} size="sm" aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</Button>)}
       </div>
-    </section>
-  );
+      {visible.map((work, index) => <WorkCard key={work.no} work={work} index={index} />)}
+    </div>
+  </section>;
 };
-
 export default WorkSection;
